@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Manager App</title>
+    <link rel="stylesheet" href="FJsup.css">
+</head>
+<body>
+    <div class="app-container">
+        <h1 class="main-header">Student Manager App</h1>
+
+        <div id="toast-container" class="toast-area"></div>
+
+        <div class="main-content-layout"> 
+            
+            <div class="input-panel panel">
+                <h2 class="panel-header">Add New Student</h2>
+                <form id="add-student-form" class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">Student ID</label>
+                        <input type="text" id="studentId" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course">Course</label>
+                        <input type="text" id="course" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="yearLevel">Year Level</label>
+                        <select id="yearLevel" class="form-input" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="5">5th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group span-full">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" required>
+                    </div>
+                    <div class="form-actions span-full">
+                        <button type="submit" class="btn btn-primary">Add Student</button>
+                    </div>
+                </form>
+                <p id="form-error-message" class="error-message hidden"></p>
+            </div>
+
+            <div class="output-panel panel">
+                <h2 class="panel-header">Student Records</h2>
+
+                <div class="controls-bar">
+                    <input type="text" id="search-input" placeholder="Search by ID, Course, or Year Level..." class="form-input search-input">
+                    <select id="sort-select" class="form-input sort-select">
+                        <option value="">Sort By...</option>
+                        <option value="studentId_asc">Student ID (A-Z)</option>
+                        <option value="studentId_desc">Student ID (Z-A)</option>
+                        <option value="fullName_asc">Name (A-Z)</option>
+                        <option value="fullName_desc">Name (Z-A)</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="table-header" data-sort-key="fullName">Full Name</th>
+                                <th scope="col" class="table-header" data-sort-key="studentId">Student ID</th>
+                                <th scope="col" class="table-header" data-sort-key="course">Course</th>
+                                <th scope="col" class="table-header" data-sort-key="yearLevel">Year</th>
+                                <th scope="col" class="table-header">Email</th>
+                                <th scope="col" class="table-actions-header">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-list">
+                        </tbody>
+                    </table>
+                    <p id="no-records-message" class="empty-message hidden"></p>
+                </div>
+            </div>
+        
+        </div>
+
+        
+        <div id="edit-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <h3 class="modal-header">Edit Student Record</h3>
+                <form id="edit-student-form" onsubmit="handleEditFormSubmit(event)">
+                    <input type="hidden" id="edit-original-studentId">
+                    <div class="form-spacing">
+                        <div class="form-group">
+                            <label for="edit-fullName">Full Name</label>
+                            <input type="text" id="edit-fullName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-studentId">Student ID (Cannot be changed)</label>
+                            <input type="text" id="edit-studentId" class="form-input disabled-input" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-course">Course</label>
+                            <input type="text" id="edit-course" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-yearLevel">Year Level</label>
+                            <select id="edit-yearLevel" class="form-input" required>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                                <option value="5">5th Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-email">Email Address</label>
+                            <input type="email" id="edit-email" class="form-input" required>
+                        </div>
+                    </div>
+                    <p id="edit-form-error-message" class="error-message hidden"></p>
+                    <div class="modal-actions">
+                        <button type="button" onclick="closeEditModal()" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="FJscript.js"></script>
+</body>
+</html>
